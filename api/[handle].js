@@ -139,7 +139,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { handle, value } = req.body;
+    const { handle } = req.query;
+    const { value } = req.body;
 
     if (!handle) {
       return res.status(400).json({ error: 'Handle is required' });
@@ -149,10 +150,20 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Value is required' });
     }
 
+    console.log('Processing request for handle:', handle);
+    console.log('Value:', value);
+
     const result = await findAndUpdateMetafield(handle, value);
-    return res.status(200).json({ success: true, data: result });
+
+    return res.status(200).json({
+      success: true,
+      data: result
+    });
   } catch (error) {
     console.error('Error:', error);
-    return res.status(500).json({ success: false, error: error.message });
+    return res.status(500).json({
+      success: false,
+      error: error.message
+    });
   }
 }
