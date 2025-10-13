@@ -1,22 +1,15 @@
 {
-  "name": "pros-cons",
+  "name": "pros-cons-api",
   "version": "1.0.0",
-  "license": "UNLICENSED",
+  "description": "Shopify product metafields",
+  "main": "index.js",
   "scripts": {
-    "shopify": "shopify",
-    "build": "shopify app build",
-    "dev": "shopify app dev",
-    "info": "shopify app info",
-    "generate": "shopify app generate",
-    "deploy": "shopify app deploy"
+    "start": "node index.js",
+    "dev": "node index.js"
   },
-  "dependencies": {},
-  "trustedDependencies": [
-    "@shopify/plugin-cloudflare"
-  ],
+  "dependencies": {
+    "dotenv": "^16.0.0"
+  },
   "author": "eugene",
-  "private": true,
-  "workspaces": [
-    "extensions/*"
-  ]
+  "private": true
 }
