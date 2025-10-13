@@ -139,8 +139,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { handle } = req.query;
-    const { value } = req.body;
+    const { handle, value } = req.body;
 
     if (!handle) {
       return res.status(400).json({ error: 'Handle is required' });
